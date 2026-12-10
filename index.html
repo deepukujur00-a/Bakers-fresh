@@ -356,16 +356,16 @@
 
     .compact-menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 12px 16px;
     }
 
     .compact-item {
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 14px;
+      gap: 8px;
+      padding: 13px 15px;
       border-radius: var(--radius-sm);
       background: var(--bg-cream);
       border: 1px solid var(--border);
@@ -375,6 +375,13 @@
     .compact-item:hover {
       transform: translateY(-2px);
       border-color: var(--berry-light);
+    }
+
+    .compact-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .item-header-line {
@@ -403,7 +410,7 @@
     }
 
     .compact-name {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.25;
@@ -413,12 +420,11 @@
       font-size: 0.72rem;
       color: var(--berry);
       font-weight: 600;
-      margin-top: 3px;
       display: inline-block;
     }
 
     .compact-price {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--cocoa);
       white-space: nowrap;
@@ -426,6 +432,45 @@
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
+    }
+
+    .weight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .w-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: var(--cocoa);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .w-pill strong {
+      color: var(--berry);
+    }
+
+    .item-wa-link {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--wa-dark);
+      text-decoration: none;
+      background: #ECFDF5;
+      border: 1px solid rgba(21, 128, 61, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .item-wa-link:hover {
+      background: var(--wa);
+      color: #FFFFFF;
     }
 
     /* Zomato & Direct Order Cards */
@@ -463,7 +508,6 @@
     }
 
     .dot-zomato { width: 11px; height: 11px; border-radius: 50%; background: var(--zomato); display: inline-block; }
-    .dot-cake { width: 11px; height: 11px; border-radius: 50%; background: var(--berry); display: inline-block; }
     .dot-wa { width: 11px; height: 11px; border-radius: 50%; background: var(--wa); display: inline-block; }
 
     .soft-tag {
@@ -674,8 +718,16 @@
       line-height: 1.25;
     }
 
-    .cake-note {
+    .cake-rate-line {
       font-size: 0.72rem;
+      color: var(--berry);
+      font-weight: 700;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .cake-note {
+      font-size: 0.7rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -725,7 +777,7 @@
 <body>
 
   <div class="top-ribbon">
-    <span class="ribbon-badge">Fresh Bakery &amp; Custom Cakes</span>
+    <span class="ribbon-badge">Revised Rates • Fresh Bakery</span>
     <span><strong>BAKER'S FRESH</strong> • Lalpur, Ranchi • 4.8 ★ (2,992 Reviews) • Order Online on Zomato!</span>
   </div>
 
@@ -739,7 +791,8 @@
         </div>
       </a>
       <nav class="nav-links">
-        <a href="#menu">Cakes &amp; Bakery Menu</a>
+        <a href="#cakes-gallery">Cakes Gallery</a>
+        <a href="#menu">Full Rate Card</a>
         <a href="#order-online">WhatsApp &amp; Zomato</a>
         <a href="#timings">Timings &amp; Address</a>
       </nav>
@@ -754,16 +807,16 @@
   <section class="hero">
     <div class="hero-card">
       <div>
-        <div class="hero-tag">★ 4.8 Rating (2,992 Reviews) • ₹200–400 per person</div>
-        <h1>Freshly Baked <span>Custom Cakes, Mousses</span> &amp; Savories</h1>
-        <p>Local bakery specializing in custom cakes, fresh bread, creamy mousses, cake pops, and warm savory snacks right in the heart of Lalpur, Ranchi.</p>
+        <div class="hero-tag">★ 4.8 Rating (2,992 Reviews) • Freshly Baked Daily</div>
+        <h1>Freshly Baked <span>Custom Cakes, Pastries</span> &amp; Savories</h1>
+        <p>Local bakery specializing in custom cakes (0.5 lbs to 2 lbs), fresh pastries, premium mousses, brownies, and warm savory snacks right in Lalpur, Ranchi.</p>
 
         <div class="cake-highlight-box">
           <div>
-            <strong>🍰 Popular Favorites: Pineapple Cake, Oreo Cake &amp; Mousses!</strong><br />
-            <span>Order online on Zomato or send a direct WhatsApp message for custom birthday &amp; celebration cakes.</span>
+            <strong>🍰 Cakes from ₹230 (0.5 lbs) • Pastries from ₹45 • Snacks from ₹20</strong><br />
+            <span>Explore full weight-wise cake prices, pastries, and snacks below or message directly on WhatsApp.</span>
           </div>
-          <a href="#menu" class="btn btn-primary">Explore Menu</a>
+          <a href="#menu" class="btn btn-primary">View Rate Card</a>
         </div>
 
         <div class="hero-btns">
@@ -786,8 +839,8 @@
           </div>
         </div>
         <div class="hero-meta-row">
-          <div class="meta-label">Online Delivery</div>
-          <div class="meta-value">Available on Zomato • Custom Cakes &amp; Fresh Bread</div>
+          <div class="meta-label">Cake Weight Options</div>
+          <div class="meta-value">0.5 lbs • 1 lbs • 1.5 lbs • 2 lbs &amp; Custom Designs</div>
         </div>
         <div class="hero-meta-row">
           <div class="meta-label">Location</div>
@@ -797,14 +850,14 @@
     </div>
   </section>
 
-  <!-- Signature Cakes Gallery (20 root-level photos: cake-01.PNG to cake-20.PNG, cake-10 excluded) -->
+  <!-- Signature Cakes Gallery (20 root-level photos: cake-01.PNG to cake-20.PNG, cake-10 excluded; matched with revised prices) -->
   <section id="cakes-gallery" class="section-wrap">
     <div class="section-header">
       <div>
         <div class="section-eyebrow">Signature Cake Collection</div>
         <h2 class="section-title">Fresh Cakes Gallery</h2>
       </div>
-      <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">20 Cake Flavors &amp; Designs</span>
+      <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">20 Cake Designs &amp; Revised Rates</span>
     </div>
     <div class="cakes-grid" id="cakesGrid"></div>
     <div class="center-toggle">
@@ -812,19 +865,19 @@
     </div>
   </section>
 
-  <!-- Single Compact Cake & Bakery Menu Section -->
+  <!-- Full Revised Menu & Rate Card Section -->
   <section id="menu" class="section-wrap">
     <div class="section-header">
       <div>
-        <div class="section-eyebrow">Bakery &amp; Dessert Menu</div>
-        <h2 class="section-title">Cakes, Mousses &amp; Bakery Bites</h2>
+        <div class="section-eyebrow">Revised Bakery Rate Card</div>
+        <h2 class="section-title">Cakes (Weight-Wise), Pastries &amp; Snacks</h2>
       </div>
       <span id="itemCountLabel" style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;"></span>
     </div>
 
     <div class="menu-box">
       <div class="menu-toolbar">
-        <input type="text" id="searchBox" class="search-input" placeholder="Search vanilla cake, pineapple cake, mousse, pizza, parcel..." oninput="renderMenu()" />
+        <input type="text" id="searchBox" class="search-input" placeholder="Search cakes (vanilla, truffle, biscoff, rasmalai), pastries, patties, pizza..." oninput="renderMenu()" />
       </div>
       <div class="category-pills" id="categoryPills"></div>
       <div class="compact-menu-grid" id="compactMenuGrid"></div>
@@ -848,7 +901,7 @@
             <span class="soft-tag">Instant Chat</span>
           </div>
           <p style="margin-top: 8px; font-size: 0.88rem; color: var(--text-muted);">
-            Message <strong>BAKER'S FRESH</strong> directly on WhatsApp (<strong>070045 02102</strong>) for custom cake designs, weight options, availability, or party orders.
+            Message <strong>BAKER'S FRESH</strong> directly on WhatsApp (<strong>070045 02102</strong>) for custom cake designs, pound selection (0.5 lbs – 2 lbs+), availability, or party orders.
           </p>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -864,7 +917,7 @@
             <span class="soft-tag">Fast Delivery</span>
           </div>
           <p style="margin-top: 8px; font-size: 0.88rem; color: var(--text-muted);">
-            Order fresh cakes, mousses, cake pops, mini pizzas, and bakery snacks from <strong>BAKER'S FRESH (Lalpur, Ranchi)</strong> on Zomato.
+            Order fresh cakes, pastries, brownies, mini pizzas, patties, and bakery snacks from <strong>BAKER'S FRESH (Lalpur, Ranchi)</strong> on Zomato.
           </p>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -970,17 +1023,27 @@
             <option>Chocolate Truffle Cake</option>
             <option>Peach Rose Cream Cake</option>
             <option>Chocolate Oreo Drip Cake</option>
-            <option>Lotus Biscoff Cake</option>
-            <option>Rasmalai Cake</option>
-            <option>Red Velvet Cake</option>
+            <option>Lotus Biscoff Cake (0.5 lbs ₹320 / 1 lbs ₹600)</option>
+            <option>Rasmalai Cake (0.5 lbs ₹350 / 1 lbs ₹500)</option>
+            <option>Red Velvet Cake (0.5 lbs ₹320 / 1 lbs ₹500)</option>
             <option>Sunflower Birthday Cake</option>
             <option>Choco Vanilla Birthday Cake</option>
             <option>Vintage Bow Cake</option>
             <option>Blackcurrant Cake</option>
-            <option>Classic Vanilla Cake</option>
+            <option>Classic Vanilla Cake (0.5 lbs ₹230 / 1 lbs ₹320)</option>
             <option>Chocolate Overload Drip Cake</option>
-            <option>Butterscotch Cake</option>
+            <option>Butterscotch Cake (0.5 lbs ₹250 / 1 lbs ₹400)</option>
             <option>Truffle Cake</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cakeWeight">Weight / Quantity</label>
+          <select id="cakeWeight">
+            <option>0.5 lbs</option>
+            <option selected>1 lbs</option>
+            <option>1.5 lbs</option>
+            <option>2 lbs</option>
+            <option>Custom Weight / Pieces</option>
           </select>
         </div>
         <div class="form-group">
@@ -994,23 +1057,79 @@
 
   <script>
     const MENU_ITEMS = [
-      // Cakes
-      { cat: "Cakes", name: "Vanilla Cake", price: "₹250.00", veg: true, tag: "Vegetarian • Fresh Cream" },
-      { cat: "Cakes", name: "Pineapple Cake", price: "₹300.00", veg: true, tag: "Popular • Vegetarian" },
-      { cat: "Cakes", name: "Oreo Cake", price: "Custom / Ask", veg: true, tag: "Menu Highlight" },
-      { cat: "Cakes", name: "Blueberry Cake (250g+)", price: "Custom / Ask", veg: true, tag: "Menu Highlight" },
+      // CAKES (Weight-wise MRP: 0.5 lbs, 1 lbs, 1.5 lbs, 2 lbs)
+      { cat: "Cakes", name: "Vanilla Cake", weights: { "0.5 lbs": "₹230", "1 lbs": "₹320", "1.5 lbs": "₹480", "2 lbs": "₹640" }, tag: "Classic Fresh Cream" },
+      { cat: "Cakes", name: "Pineapple Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Popular • Fruity" },
+      { cat: "Cakes", name: "Butterscotch Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Crunchy Caramel" },
+      { cat: "Cakes", name: "Black Forest Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹370", "1.5 lbs": "₹555", "2 lbs": "₹740" }, tag: "All-Time Favorite" },
+      { cat: "Cakes", name: "White Forest Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "White Chocolate Flakes" },
+      { cat: "Cakes", name: "Blueberry Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "Berry Glaze" },
+      { cat: "Cakes", name: "Chocolate Cake", weights: { "0.5 lbs": "₹250", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Rich Cocoa" },
+      { cat: "Cakes", name: "Dark Fantasy Cake", weights: { "0.5 lbs": "₹340", "1 lbs": "₹650", "1.5 lbs": "₹975", "2 lbs": "₹1,300" }, tag: "Signature Special" },
+      { cat: "Cakes", name: "Choco Moment Cake", weights: { "0.5 lbs": "₹380", "1 lbs": "₹500", "1.5 lbs": "₹750", "2 lbs": "₹1,000" }, tag: "Loaded Chocolate" },
+      { cat: "Cakes", name: "Choco Net Cake", weights: { "0.5 lbs": "₹380", "1 lbs": "₹500", "1.5 lbs": "₹750", "2 lbs": "₹1,000" }, tag: "Designer Garnish" },
+      { cat: "Cakes", name: "Butterfly Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹450", "1.5 lbs": "₹675", "2 lbs": "₹900" }, tag: "Celebration Special" },
+      { cat: "Cakes", name: "Choco Cone Cake", weights: { "0.5 lbs": "₹350", "1 lbs": "₹420", "1.5 lbs": "₹630", "2 lbs": "₹840" }, tag: "Crunchy Cone Top" },
+      { cat: "Cakes", name: "Red Velvet Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹500", "1.5 lbs": "₹750", "2 lbs": "₹1,000" }, tag: "Cream Cheese Frosting" },
+      { cat: "Cakes", name: "Strawberry Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "Fresh Berry Flavor" },
+      { cat: "Cakes", name: "Mixed Fruit Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "Loaded Fruit Bits" },
+      { cat: "Cakes", name: "Choco Mud Cake", weights: { "0.5 lbs": "₹350", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Dense Fudgy Chocolate" },
+      { cat: "Cakes", name: "Rich Chocolate Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Velvety Ganache" },
+      { cat: "Cakes", name: "Creamy Chocolate Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Smooth Choco Cream" },
+      { cat: "Cakes", name: "Choco Ball Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹420", "1.5 lbs": "₹630", "2 lbs": "₹840" }, tag: "Choco Truffle Balls" },
+      { cat: "Cakes", name: "Rasmalai Cake", weights: { "0.5 lbs": "₹350", "1 lbs": "₹500", "1.5 lbs": "₹750", "2 lbs": "₹1,000" }, tag: "Indian Fusion Bestseller" },
+      { cat: "Cakes", name: "Dark Forest Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹380", "1.5 lbs": "₹570", "2 lbs": "₹760" }, tag: "Dark Cocoa & Cherries" },
+      { cat: "Cakes", name: "Milky Vanilla Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹360", "1.5 lbs": "₹540", "2 lbs": "₹720" }, tag: "Rich Milk Cream" },
+      { cat: "Cakes", name: "Chocochips Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Crunchy Choco Chips" },
+      { cat: "Cakes", name: "Lotus Biscoff Cake", weights: { "0.5 lbs": "₹320", "1 lbs": "₹600", "1.5 lbs": "₹900", "2 lbs": "₹1,200" }, tag: "Premium Biscoff Spread" },
+      { cat: "Cakes", name: "Oreo Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹450", "1.5 lbs": "₹675", "2 lbs": "₹900" }, tag: "Oreo Crunch & Drip" },
+      { cat: "Cakes", name: "Belgium Cake", weights: { "0.5 lbs": "₹350", "1 lbs": "₹550", "1.5 lbs": "₹825", "2 lbs": "₹1,100" }, tag: "Belgian Couverture" },
+      { cat: "Cakes", name: "Chocolaty Black Forest", weights: { "0.5 lbs": "₹320", "1 lbs": "₹420", "1.5 lbs": "₹630", "2 lbs": "₹840" }, tag: "Extra Chocolate Layer" },
+      { cat: "Cakes", name: "Choco Fudge Cake", weights: { "0.5 lbs": "₹300", "1 lbs": "₹400", "1.5 lbs": "₹600", "2 lbs": "₹800" }, tag: "Thick Fudge Frosting" },
 
-      // Mousses & Cake Pops
-      { cat: "Mousses & Desserts", name: "Cake Pops", price: "₹20.00", veg: true, tag: "Bite-size Treat" },
-      { cat: "Mousses & Desserts", name: "Chocolate Mousse", price: "₹50.00", veg: true, tag: "Rich Chocolate Cup" },
-      { cat: "Mousses & Desserts", name: "Pineapple Mousse", price: "₹50.00", veg: true, tag: "Fruity & Creamy" },
-      { cat: "Mousses & Desserts", name: "Butterscotch Mousse", price: "₹50.00", veg: true, tag: "Crunchy Caramel Mousse" },
+      // PASTRY (MRP per piece)
+      { cat: "Pastry", name: "Vanilla Pastry", price: "₹45", tag: "Fresh Slice" },
+      { cat: "Pastry", name: "Pineapple Pastry", price: "₹60", tag: "Fruity Cream" },
+      { cat: "Pastry", name: "Butterscotch Pastry", price: "₹60", tag: "Caramel Crunch" },
+      { cat: "Pastry", name: "Black Forest Pastry", price: "₹60", tag: "Classic Slice" },
+      { cat: "Pastry", name: "White Forest Pastry", price: "₹60", tag: "White Choco Slice" },
+      { cat: "Pastry", name: "Choco Mud Pastry", price: "₹70", tag: "Rich Fudge" },
+      { cat: "Pastry", name: "Choco Chips Pastry", price: "₹70", tag: "Loaded Chips" },
+      { cat: "Pastry", name: "Dark Fantasy Pastry", price: "₹75", tag: "Signature Slice" },
+      { cat: "Pastry", name: "Red Velvet Pastry", price: "₹80", tag: "Cream Cheese" },
+      { cat: "Pastry", name: "Rasmalai Pastry", price: "₹75", tag: "Saffron & Pistachio" },
+      { cat: "Pastry", name: "Chocolate Pastry", price: "₹60", tag: "Classic Cocoa" },
+      { cat: "Pastry", name: "Blueberry Pastry", price: "₹60", tag: "Berry Topping" },
+      { cat: "Pastry", name: "Dark Forest Pastry", price: "₹60", tag: "Dark Cocoa" },
+      { cat: "Pastry", name: "Choco Velvet Pastry", price: "₹70", tag: "Smooth Velvet" },
+      { cat: "Pastry", name: "Truffle Brownie", price: "₹80", tag: "Warm Chocolate Brownie" },
+      { cat: "Pastry", name: "Cake Pop", price: "₹20", tag: "Bite-Size Treat" },
+      { cat: "Pastry", name: "Choco Lava", price: "₹100", tag: "Molten Chocolate Center" },
+      { cat: "Pastry", name: "Donuts", price: "₹80", tag: "Glazed & Frosted" },
+      { cat: "Pastry", name: "Walnut Brownie", price: "₹110", tag: "Roasted Walnuts" },
 
-      // Bakery Savories
-      { cat: "Bakery Savories", name: "Mini Tacos", price: "₹60.00", veg: true, tag: "Crispy Snack" },
-      { cat: "Bakery Savories", name: "Mini Pizza", price: "₹49.00", veg: true, tag: "Vegetarian • Freshly Baked" },
-      { cat: "Bakery Savories", name: "Paneer Parcel", price: "₹60.00", veg: true, tag: "Stuffed Bakery Puff" },
-      { cat: "Bakery Savories", name: "Mushroom Bun", price: "₹60.00", veg: true, tag: "Soft Savory Bun" }
+      // PREMIUM PASTRY & MOUSSES
+      { cat: "Premium Pastry", name: "Lotus Biscoff Whipped Cream Pastry", price: "Ask on WhatsApp", tag: "Premium Pastry" },
+      { cat: "Premium Pastry", name: "Lotus Biscoff Cheese Cream Pastry", price: "Ask on WhatsApp", tag: "Premium Cheesecake" },
+      { cat: "Premium Pastry", name: "Blueberry Cheese Cake Slice", price: "Ask on WhatsApp", tag: "Creamy Cheesecake" },
+      { cat: "Premium Pastry", name: "Mousse Chocolate", price: "Ask on WhatsApp", tag: "Whipped Choco Cup" },
+      { cat: "Premium Pastry", name: "Mousse Butterscotch", price: "Ask on WhatsApp", tag: "Caramel Mousse Cup" },
+      { cat: "Premium Pastry", name: "Mousse Strawberry", price: "Ask on WhatsApp", tag: "Berry Mousse Cup" },
+      { cat: "Premium Pastry", name: "Mousse Pineapple", price: "Ask on WhatsApp", tag: "Tropical Mousse Cup" },
+
+      // SNACKS (MRP per piece)
+      { cat: "Snacks", name: "Veg Patties", price: "₹35", tag: "Crispy Baked Puff" },
+      { cat: "Snacks", name: "Paneer Patties", price: "₹45", tag: "Spiced Paneer Filling" },
+      { cat: "Snacks", name: "Mushroom Patties", price: "₹45", tag: "Savory Mushroom Puff" },
+      { cat: "Snacks", name: "Paneer Tikka Patty", price: "₹50", tag: "Tandoori Paneer" },
+      { cat: "Snacks", name: "Hot Dog", price: "₹70", tag: "Stuffed Bakery Roll" },
+      { cat: "Snacks", name: "Paneer Parcel", price: "₹50", tag: "Stuffed Parcel" },
+      { cat: "Snacks", name: "Mushroom Bun", price: "₹50", tag: "Soft Savory Bun" },
+      { cat: "Snacks", name: "Sandwich", price: "₹65", tag: "Fresh Bakery Sandwich" },
+      { cat: "Snacks", name: "Coconut Patties", price: "₹30", tag: "Sweet Coconut Puff" },
+      { cat: "Snacks", name: "Mini Pizza", price: "₹49", tag: "Cheesy Baked Pizza" },
+      { cat: "Snacks", name: "Roll Vanilla", price: "₹20", tag: "Cream Roll" },
+      { cat: "Snacks", name: "Roll Chocolate", price: "₹25", tag: "Chocolate Cream Roll" }
     ];
 
     let selectedCat = "All";
@@ -1038,18 +1157,31 @@
 
       document.getElementById("itemCountLabel").textContent = `${filtered.length} items`;
       document.getElementById("compactMenuGrid").innerHTML = filtered.length
-        ? filtered.map(item => `
-            <div class="compact-item">
-              <div>
-                <div class="item-header-line">
-                  <span class="veg-icon" title="Vegetarian"></span>
-                  <span class="compact-name">${item.name}</span>
+        ? filtered.map(item => {
+            const weightHtml = item.weights
+              ? `<div class="weight-pills">${Object.entries(item.weights).map(([w, p]) => `<span class="w-pill">${w}: <strong>${p}</strong></span>`).join("")}</div>`
+              : "";
+            const topPrice = item.weights ? `From ${item.weights["0.5 lbs"]}` : item.price;
+            const waText = encodeURIComponent(`Hi BAKER'S FRESH, I want to inquire about ${item.name}.`);
+            return `
+              <div class="compact-item">
+                <div>
+                  <div class="compact-top">
+                    <div>
+                      <div class="item-header-line">
+                        <span class="veg-icon" title="Vegetarian"></span>
+                        <span class="compact-name">${item.name}</span>
+                      </div>
+                      <span class="compact-tag">${item.cat} • ${item.tag}</span>
+                    </div>
+                    <div class="compact-price">${topPrice}</div>
+                  </div>
+                  ${weightHtml}
                 </div>
-                <span class="compact-tag">${item.cat} • ${item.tag}</span>
+                <a href="https://wa.me/917004502102?text=${waText}" target="_blank" rel="noopener" class="item-wa-link">WhatsApp Inquiry ↗</a>
               </div>
-              <div class="compact-price">${item.price}</div>
-            </div>
-          `).join("")
+            `;
+          }).join("")
         : `<div style="grid-column: 1 / -1; text-align: center; padding: 20px; color: var(--text-muted);">No matching bakery items found.</div>`;
     }
 
@@ -1060,8 +1192,9 @@
       e.preventDefault();
       const name = document.getElementById("custName").value.trim();
       const flavor = document.getElementById("cakeFlavor").value;
+      const weight = document.getElementById("cakeWeight").value;
       const dt = document.getElementById("pickupDate").value.trim();
-      const text = encodeURIComponent(`Hi BAKER'S FRESH, I want to inquire about ${flavor} for ${dt} (Name: ${name}).`);
+      const text = encodeURIComponent(`Hi BAKER'S FRESH, I want to inquire about ${flavor} (${weight}) for ${dt} (Name: ${name}).`);
       window.open(`https://wa.me/917004502102?text=${text}`, "_blank", "noopener");
       closeModal();
     }
@@ -1072,26 +1205,27 @@
       alert(`Copied "${text}" for searching on Zomato!`);
     }
 
+    // 20 Gallery Photos (cake-01.PNG to cake-20.PNG, cake-10 excluded) merged with matching menu rates
     const CAKE_PHOTOS = [
-      { src: "cake-01.PNG", title: "Chocolate Truffle / Dutch Chocolate", badge: "Bestseller" },
-      { src: "cake-02.PNG", title: "Chocolate Caramel Cake", badge: "Fresh Bake" },
-      { src: "cake-03.PNG", title: "Chocolate Truffle Cake", badge: "Custom Order" },
-      { src: "cake-04.PNG", title: "Peach Rose Cream Cake", badge: "Bestseller" },
-      { src: "cake-05.PNG", title: "Chocolate Oreo Drip Cake", badge: "Fresh Bake" },
-      { src: "cake-06.PNG", title: "Lotus Biscoff Cake", badge: "Custom Order" },
-      { src: "cake-07.PNG", title: "Rasmalai Cake", badge: "Bestseller" },
-      { src: "cake-08.PNG", title: "Red Velvet Cake", badge: "Fresh Bake" },
-      { src: "cake-09.PNG", title: "Sunflower Birthday Cake", badge: "Custom Order" },
-      { src: "cake-11.PNG", title: "Choco Vanilla Birthday Cake", badge: "Bestseller" },
-      { src: "cake-12.PNG", title: "Vintage Bow Cake", badge: "Fresh Bake" },
-      { src: "cake-13.PNG", title: "Blackcurrant Cake", badge: "Custom Order" },
-      { src: "cake-14.PNG", title: "Classic Vanilla Cake", badge: "Bestseller" },
-      { src: "cake-15.PNG", title: "Chocolate Truffle Cake", badge: "Fresh Bake" },
-      { src: "cake-16.PNG", title: "Vanilla Cake", badge: "Custom Order" },
-      { src: "cake-17.PNG", title: "Chocolate Overload Drip Cake", badge: "Bestseller" },
-      { src: "cake-18.PNG", title: "Choco Vanilla Cake", badge: "Fresh Bake" },
-      { src: "cake-19.PNG", title: "Butterscotch Cake", badge: "Custom Order" },
-      { src: "cake-20.PNG", title: "Truffle Cake", badge: "Bestseller" }
+      { src: "cake-01.PNG", title: "Chocolate Truffle / Dutch Chocolate", rate: "0.5 lbs ₹320 • 1 lbs ₹400", badge: "Bestseller" },
+      { src: "cake-02.PNG", title: "Chocolate Caramel Cake", rate: "Custom & Weight-Wise Rates", badge: "Fresh Bake" },
+      { src: "cake-03.PNG", title: "Chocolate Truffle Cake", rate: "0.5 lbs ₹320 • 1 lbs ₹400", badge: "Custom Order" },
+      { src: "cake-04.PNG", title: "Peach Rose Cream Cake", rate: "Custom Design • Ask on WhatsApp", badge: "Designer" },
+      { src: "cake-05.PNG", title: "Chocolate Oreo Drip Cake", rate: "0.5 lbs ₹300 • 1 lbs ₹450 • 2 lbs ₹900", badge: "Bestseller" },
+      { src: "cake-06.PNG", title: "Lotus Biscoff Cake", rate: "0.5 lbs ₹320 • 1 lbs ₹600 • 2 lbs ₹1,200", badge: "Premium" },
+      { src: "cake-07.PNG", title: "Rasmalai Cake", rate: "0.5 lbs ₹350 • 1 lbs ₹500 • 2 lbs ₹1,000", badge: "Bestseller" },
+      { src: "cake-08.PNG", title: "Red Velvet Cake", rate: "0.5 lbs ₹320 • 1 lbs ₹500 • 2 lbs ₹1,000", badge: "Fresh Bake" },
+      { src: "cake-09.PNG", title: "Sunflower Birthday Cake", rate: "Custom Theme • Ask on WhatsApp", badge: "Custom Order" },
+      { src: "cake-11.PNG", title: "Choco Vanilla Birthday Cake", rate: "Custom Theme • Ask on WhatsApp", badge: "Bestseller" },
+      { src: "cake-12.PNG", title: "Vintage Bow Cake", rate: "Custom Theme • Ask on WhatsApp", badge: "Trending" },
+      { src: "cake-13.PNG", title: "Blackcurrant Cake", rate: "0.5 lbs ₹250 • 1 lbs ₹380 • 2 lbs ₹760", badge: "Fresh Bake" },
+      { src: "cake-14.PNG", title: "Classic Vanilla Cake", rate: "0.5 lbs ₹230 • 1 lbs ₹320 • 2 lbs ₹640", badge: "Bestseller" },
+      { src: "cake-15.PNG", title: "Chocolate Truffle Cake", rate: "0.5 lbs ₹320 • 1 lbs ₹400 • 2 lbs ₹800", badge: "Fresh Bake" },
+      { src: "cake-16.PNG", title: "Vanilla Cake", rate: "0.5 lbs ₹230 • 1 lbs ₹320 • 2 lbs ₹640", badge: "Classic" },
+      { src: "cake-17.PNG", title: "Chocolate Overload Drip Cake", rate: "0.5 lbs ₹380 • 1 lbs ₹500 • 2 lbs ₹1,000", badge: "Bestseller" },
+      { src: "cake-18.PNG", title: "Choco Vanilla Cake", rate: "Custom & Weight-Wise Rates", badge: "Fresh Bake" },
+      { src: "cake-19.PNG", title: "Butterscotch Cake", rate: "0.5 lbs ₹250 • 1 lbs ₹400 • 2 lbs ₹800", badge: "Bestseller" },
+      { src: "cake-20.PNG", title: "Truffle Cake", rate: "0.5 lbs ₹320 • 1 lbs ₹400 • 2 lbs ₹800", badge: "Rich Cocoa" }
     ];
 
     let showAllCakes = false;
@@ -1120,7 +1254,8 @@
           <div class="cake-body">
             <div>
               <div class="cake-title">${c.title}</div>
-              <div class="cake-note">Custom &amp; Freshly Baked</div>
+              <div class="cake-rate-line">${c.rate}</div>
+              <div class="cake-note">0.5 lbs • 1 lbs • 1.5 lbs • 2 lbs</div>
             </div>
             <div style="display: flex; flex-direction: column; gap: 5px;">
               <button type="button" class="cake-order-btn" onclick="openModalWithItem('${c.title.replace(/'/g, "\'")}')">Order This Cake</button>
